@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anmol Gola • 3D Social Hub & QR Codes</title>
+  <meta name="description" content="All social links, portfolio, WhatsApp community, and scannable QR codes for Anmol Gola." />
+  <meta name="theme-color" content="#070711" />
+  <!-- OpenGraph / Rich Link Previews (WhatsApp, LinkedIn, X, Discord) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anmol Gola • Social Hub & QR Codes" />
+  <meta property="og:description" content="Connect with Anmol Gola across Portfolio, GitHub, LinkedIn, Instagram, X, Google Developers & WhatsApp Community." />
+  <meta property="og:image" content="/avatar.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anmol Gola • Social Hub & QR Codes" />
+  <meta name="twitter:description" content="All social links, live wallpapers & scannable QR codes in one hub." />
+  <meta name="twitter:image" content="/avatar.jpg" />
+  <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-mode="dark" data-accent="violet">
+  <!-- Shared Brand SVG Gradients -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+        <stop offset="0%" stop-color="#fdf497"/>
+        <stop offset="8%" stop-color="#fdf497"/>
+        <stop offset="45%" stop-color="#fd5949"/>
+        <stop offset="65%" stop-color="#d6249f"/>
+        <stop offset="95%" stop-color="#285AEB"/>
+      </radialGradient>
+      <linearGradient id="portGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6366F1"/>
+        <stop offset="55%" stop-color="#A855F7"/>
+        <stop offset="100%" stop-color="#EC4899"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- Dual-Layer Live MP4 Video Wallpaper (Seamless 6s Crossfade) + Readability Tint -->
+  <div class="video-bg-wrap" id="videoBgWrap" aria-hidden="true">
+    <video id="bg-video-a" class="bg-video is-active" autoplay loop muted playsinline preload="auto"></video>
+    <video id="bg-video-b" class="bg-video" autoplay loop muted playsinline preload="auto"></video>
+    <div class="video-overlay"></div>
+  </div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Floating Glass Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mode-toggle" id="modeToggleBtn" type="button" aria-label="Switch between dark and light mode" title="Toggle Dark / Light Mode">
+        <span class="mode-track">
+          <span class="mode-thumb"></span>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+        <span class="mode-label" id="modeLabel">Dark</span>
+      </button>
+
+      <div class="accent-switcher" role="group" aria-label="Color mood">
+        <button class="accent-dot active" data-accent-btn="violet" title="Neon Violet" aria-label="Neon Violet theme"></button>
+        <button class="accent-dot" data-accent-btn="aurora" title="Aurora Cyan" aria-label="Aurora Cyan theme"></button>
+        <button class="accent-dot" data-accent-btn="sunset" title="Sunset Rose" aria-label="Sunset Rose theme"></button>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="pill-btn accent-pill" id="openMsgBtn" type="button" title="Drop a quick message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>Message</span>
+      </button>
+      <button class="pill-btn" id="profileQrBtn" type="button" title="Open Page QR Code">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14h1"/>
+        </svg>
+        <span>Page QR</span>
+      </button>
+      <button class="pill-btn" id="sharePageBtn" type="button" title="Share this page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+        </svg>
+        <span>Share</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Spatial Container -->
+  <main class="container">
+    <!-- Hero Profile Card (Static, Click Flip for QR) -->
+    <section class="hero-scene" aria-label="Profile overview">
+      <div class="hero-tilt" id="heroTilt">
+        <div class="hero-flipper" id="heroFlipper">
+          <!-- FRONT FACE -->
+          <div class="hero-face hero-front glass-panel spotlight-card">
+            <div class="holo-sheen" aria-hidden="true"></div>
+
+            <div class="hero-top-row">
+              <span class="live-chip">
+                <span class="status-pulse"></span>
+                <span id="profileStatus">Open to collaborations</span>
+              </span>
+              <button class="flip-btn" id="flipToBackBtn" type="button" title="Flip card for instant Profile QR">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 1l4 4-4 4"/>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <path d="M7 23l-4-4 4-4"/>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span>Flip for QR</span>
+              </button>
+            </div>
+
+            <div class="hero-body">
+              <div class="avatar-orbit">
+                <div class="orbit-ring ring-1" aria-hidden="true"></div>
+                <div class="orbit-ring ring-2" aria-hidden="true"></div>
+                <div class="avatar-frame">
+                  <div class="avatar" id="profileAvatar"></div>
+                </div>
+                <span class="verified-badge" title="Verified Creator">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="hero-identity">
+                <h1 class="profile-name" id="profileName">Anmol Gola</h1>
+                <div class="handle-row">
+                  <span class="profile-handle" id="profileHandle">@anmolgola</span>
+                  <span class="dot-sep">•</span>
+                  <span class="typed-role"><span id="typedRoleText"></span><span class="caret"></span></span>
+                </div>
+                <p class="profile-bio" id="profileBio"></p>
+
+                <div class="hero-meta">
+                  <span class="meta-chip" id="profileLocation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>India</span>
+                  </span>
+                  <span class="meta-chip" id="liveClock">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>--:--</span>
+                  </span>
+                  <span class="meta-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                      <path d="M2 17l10 5 10-5"/>
+                      <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                    <span id="linksCountChip">8 Links</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Quick Social Dock -->
+            <div class="quick-dock" id="quickDock" aria-label="Quick social dock"></div>
+          </div>
+
+          <!-- BACK FACE (INSTANT HOLOGRAPHIC QR PASS) -->
+          <div class="hero-face hero-back glass-panel spotlight-card">
+            <div class="holo-sheen" aria-hidden="true"></div>
+            <div class="hero-top-row">
+              <span class="live-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
+                </svg>
+                <span>Digital Pass QR</span>
+              </span>
+              <button class="flip-btn" id="flipToFrontBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>Back to Profile</span>
+              </button>
+            </div>
+
+            <div class="hero-back-content">
+              <div class="back-qr-box" id="heroBackQr"></div>
+              <div class="back-info">
+                <h2 class="back-title">Scan to Connect</h2>
+                <p class="back-sub">Instant access to all of Anmol's links, portfolio & social profiles.</p>
+                <div class="back-actions">
+                  <button class="action-btn primary" id="heroCopyBtn" type="button">Copy Profile URL</button>
+                  <button class="action-btn secondary" id="heroQrModalBtn" type="button">Download PNG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Mode Switch + Category Filters -->
+    <section class="controls-bar" aria-label="View and filter controls">
+      <div class="view-tabs glass-panel" role="tablist">
+        <button class="view-tab active" role="tab" aria-selected="true" data-view="links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          3D Bento Links
+        </button>
+        <button class="view-tab" role="tab" aria-selected="false" data-view="qrcodes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
+          </svg>
+          All QR Codes
+        </button>
+      </div>
+
+      <div class="filter-pills" id="filterPills" role="group" aria-label="Filter links">
+        <button class="filter-pill active" data-category="all">All</button>
+        <button class="filter-pill" data-category="work">Work & Dev</button>
+        <button class="filter-pill" data-category="social">Social</button>
+        <button class="filter-pill" data-category="connect">Connect</button>
+      </div>
+    </section>
+
+    <!-- 3D Interactive Bento Grid -->
+    <section id="linksView" class="bento-grid" aria-label="Social links"></section>
+
+    <!-- All QR Codes 3D Grid -->
+    <section id="qrGridView" class="qr-grid hidden" aria-label="All QR codes"></section>
+
+    <footer class="footer">
+      <p>Move cursor to tilt &amp; steer the 3D space • Tap any QR icon to scan or download PNG</p>
+    </footer>
+  </main>
+
+  <!-- QR Code Modal -->
+  <div class="modal-backdrop hidden" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card glass-panel">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-icon" id="modalIcon"></div>
+        <h2 class="modal-title" id="modalTitle">Scan QR Code</h2>
+        <p class="modal-subtitle" id="modalSubtitle"></p>
+      </div>
+
+      <div class="qr-frame">
+        <div id="modalQrCanvas" class="qr-canvas-holder"></div>
+      </div>
+
+      <p class="modal-url" id="modalUrl"></p>
+
+      <div class="modal-actions">
+        <button class="action-btn primary" id="downloadQrBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download PNG
+        </button>
+        <button class="action-btn secondary" id="copyModalUrlBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Message Popup Modal (Zero-Backend: WhatsApp / Email / Optional Web3Forms) -->
+  <div class="modal-backdrop hidden" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+    <div class="modal-card msg-modal-card glass-panel">
+      <button class="modal-close" id="closeMsgModalBtn" type="button" aria-label="Close message modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-icon" style="--brand-color: #25D366">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <h2 class="modal-title" id="msgModalTitle">Drop a Message</h2>
+        <p class="modal-subtitle">Send directly to Anmol via WhatsApp or Email — zero sign-up needed.</p>
+      </div>
+
+      <form class="msg-form" id="quickMsgForm" novalidate>
+        <div class="topic-chips" id="topicChips" role="group" aria-label="Message topic">
+          <button type="button" class="topic-chip active" data-topic="Collaboration">Collab</button>
+          <button type="button" class="topic-chip" data-topic="Project Inquiry">Project</button>
+          <button type="button" class="topic-chip" data-topic="Hackathon / Event">Hackathon</button>
+          <button type="button" class="topic-chip" data-topic="Say Hi">Say Hi</button>
+        </div>
+
+        <label class="field-group">
+          <span>Your Name</span>
+          <input type="text" id="msgSenderName" placeholder="e.g. Rahul Sharma" required maxlength="80" />
+        </label>
+
+        <label class="field-group">
+          <span>Message</span>
+          <textarea id="msgBody" rows="3" placeholder="Hey Anmol! Saw your profile and wanted to connect..." required maxlength="800"></textarea>
+        </label>
+
+        <div class="msg-send-grid">
+          <button type="button" class="action-btn whatsapp-btn" id="sendViaWhatsappBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.8 14.08c-.24.68-1.41 1.31-1.95 1.39-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/></svg>
+            WhatsApp
+          </button>
+          <button type="button" class="action-btn primary" id="sendViaEmailBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Corner Scene Switcher + Ambient BGM Widget -->
+  <aside class="corner-dock glass-panel" aria-label="Scene and BGM controls">
+    <div class="scene-mini">
+      <button class="corner-icon-btn" id="prevSceneBtn" type="button" title="Previous scene" aria-label="Previous scene">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="scene-dots" id="sceneDots" role="group" aria-label="Select live scene"></div>
+      <button class="corner-icon-btn" id="nextSceneBtn" type="button" title="Next scene" aria-label="Next scene">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <span class="corner-divider" aria-hidden="true"></span>
+
+    <button class="bgm-btn" id="bgmToggleBtn" type="button" title="Play / Pause chill BGM" aria-label="Toggle BGM">
+      <span class="bgm-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="bgmLabel">BGM</span>
+    </button>
+  </aside>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
