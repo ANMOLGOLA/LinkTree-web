@@ -1,0 +1,19 @@
+{
+  "name": "Anmol Gola • Social Hub & QR Pass",
+  "short_name": "Anmol Links",
+  "description": "All social links, contact vCard, and scannable QR codes for Anmol Gola.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070711",
+  "theme_color": "#070711",
+  "icons": [
+    {
+      "src": "./avatar.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

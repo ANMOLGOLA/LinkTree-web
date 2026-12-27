@@ -1,6 +1,18 @@
 (() => {
   const config = window.PROFILE_CONFIG;
-  const wallpapers = config.wallpapers || [];
+  const allWallpapers = config.wallpapers || [];
+
+  // Mobile / slow-network speed optimization
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const isDataSaver = Boolean(
+    conn && (conn.saveData || conn.effectiveType === "2g" || conn.effectiveType === "slow-2g")
+  );
+  const isMobileViewport = window.innerWidth <= 768;
+  const wallpapers = isDataSaver
+    ? []
+    : isMobileViewport
+      ? allWallpapers.filter((w) => !w.heavy)
+      : allWallpapers;
 
   // ============================================================
   // AUTHENTIC FULL-COLOR OFFICIAL BRAND LOGOS (SVG)
@@ -15,11 +27,28 @@
     googleDev: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FFFFFF"/><path fill="#4285F4" d="M9.7 7.1 4.4 12l2.1 2 5.3-4.9a1.4 1.4 0 0 0-2.1-2z"/><path fill="#EA4335" d="M6.5 10l-2.1 2 5.3 4.9a1.4 1.4 0 1 0 2.1-2L6.5 10z"/><path fill="#FBBC05" d="M14.3 7.1a1.4 1.4 0 0 0-2.1 2l5.3 4.9 2.1-2-5.3-4.9z"/><path fill="#34A853" d="M17.5 10l-5.3 4.9a1.4 1.4 0 1 0 2.1 2l5.3-4.9-2.1-2z"/></svg>`,
     googleSkills: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FFFFFF"/><path fill="#EA4335" d="M14.6 8.9h1.1l1.7-1.7.1-.7A6.2 6.2 0 0 0 6.7 9.9l.8-.2 2.6-.4s.1-.2.2-.2a3.5 3.5 0 0 1 4.3-.2z"/><path fill="#4285F4" d="M19.2 9.9a6.2 6.2 0 0 0-1.9-3.4l-1.9 1.9a3.5 3.5 0 0 1 1.3 2.8v.4a1.8 1.8 0 0 1 0 3.6h-3.6l-.4.4v2.1l.4.4h3.6a4.5 4.5 0 0 0 2.5-8.2z"/><path fill="#34A853" d="M9.6 18.1h3.5v-2.9H9.6a1.8 1.8 0 0 1-.8-.2l-.5.2-1.8 1.8-.1.5a4.5 4.5 0 0 0 3.2.6z"/><path fill="#FBBC05" d="M9.6 9.3a4.5 4.5 0 0 0-3.2 7.7l2.1-2.1a1.8 1.8 0 1 1 2.4-2.4l2.1-2.1A4.5 4.5 0 0 0 9.6 9.3z"/></svg>`,
     globe: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="url(#portGrad)"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#FFFFFF" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="3.1" ry="6.8" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><line x1="5.4" y1="12" x2="18.6" y2="12" stroke="#FFFFFF" stroke-width="1.5"/></svg>`,
-    mail: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FFFFFF"/><path fill="#EA4335" d="M5.5 7.5v9h2.2v-5.7l4.3 3.2 4.3-3.2v5.7h2.2v-9l-6.5 4.8-6.5-4.8z"/></svg>`,
+    mail: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FFFFFF"/><path fill="#4285F4" d="M5 17.5h2.5v-5.6L4.2 9.4v7.3c0 .44.36.8.8.8z"/><path fill="#34A853" d="M16.5 17.5H19c.44 0 .8-.36.8-.8V9.4l-3.3 2.5v5.6z"/><path fill="#FBBC05" d="M16.5 7.4v4.5l3.3-2.5V8.1c0-1-.11-1.36-1.15-.6L16.5 7.4z"/><path fill="#EA4335" d="M7.5 11.9V7.4L12 10.8l4.5-3.4v4.5L12 15.3l-4.5-3.4z"/><path fill="#C5221F" d="M4.2 8.1v1.3l3.3 2.5V7.4L5.35 6.8C4.31 6.04 4.2 6.4 4.2 8.1z"/></svg>`,
     qr: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14h1"/></svg>`,
     copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
     arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14"><path d="M7 17L17 7M7 7h10v10"/></svg>`,
   };
+
+  // Self-contained SVG strings for PNG canvas export (inlines gradients)
+  function getExportableSvg(iconKey) {
+    let raw = ICONS[iconKey] || ICONS.globe;
+    if (iconKey === "instagram") {
+      raw = raw.replace(
+        `<rect width="24"`,
+        `<defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="65%" stop-color="#d6249f"/><stop offset="95%" stop-color="#285AEB"/></radialGradient></defs><rect width="24"`
+      );
+    } else if (iconKey === "globe") {
+      raw = raw.replace(
+        `<rect width="24"`,
+        `<defs><linearGradient id="portGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6366F1"/><stop offset="55%" stop-color="#A855F7"/><stop offset="100%" stop-color="#EC4899"/></linearGradient></defs><rect width="24"`
+      );
+    }
+    return raw.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" `);
+  }
 
   // ============================================================
   // STATE
@@ -27,13 +56,14 @@
   let activeMode = localStorage.getItem("hub_mode") || config.defaultMode || "dark";
   let activeAccent = localStorage.getItem("hub_accent") || config.defaultAccent || "violet";
   let currentSceneIndex = 0;
-  let activeVideoSlot = 0; // 0 = videoA, 1 = videoB
+  let activeVideoSlot = 0;
   let sceneTimer = null;
   const SCENE_INTERVAL_MS = 6000;
 
   let activeCategory = "all";
   let activeView = "links";
   let currentModalItem = null;
+  let githubStats = null;
   let toastTimer = null;
 
   const $ = (sel) => document.querySelector(sel);
@@ -50,6 +80,11 @@
   // ============================================================
   function renderSceneDots() {
     const dotsEl = $("#sceneDots");
+    const dock = $(".corner-dock");
+    if (!wallpapers.length) {
+      if (dock) dock.classList.add("hidden");
+      return;
+    }
     if (!dotsEl) return;
     dotsEl.innerHTML = wallpapers
       .map(
@@ -95,7 +130,6 @@
     };
 
     nextVid.addEventListener("canplay", reveal, { once: true });
-    // Safety fallback if already buffered
     if (nextVid.readyState >= 3) {
       nextVid.removeEventListener("canplay", reveal);
       reveal();
@@ -108,8 +142,8 @@
   }
 
   function initLiveWallpapers() {
-    if (!wallpapers.length || !videoLayers[0]) return;
     renderSceneDots();
+    if (!wallpapers.length || !videoLayers[0]) return;
     const first = videoLayers[0];
     first.src = wallpapers[0].src;
     first.load();
@@ -119,7 +153,6 @@
 
     resetSceneTimer();
 
-    // Smooth mouse parallax on both video layers
     if (window.matchMedia("(pointer: coarse)").matches) return;
     let cx = 0, cy = 0, tx = 0, ty = 0;
     window.addEventListener("pointermove", (e) => {
@@ -165,31 +198,127 @@
   }
 
   // ============================================================
-  // QR CODE GENERATOR
+  // ONE-TAP SAVE CONTACT (VCARD .VCF DOWNLOAD)
   // ============================================================
-  function renderQRCode(container, text, size = 190) {
+  function downloadVCard() {
+    const c = config.contact || {};
+    const phone = c.whatsappNumber ? `+${c.whatsappNumber.replace(/\D/g, "")}` : "";
+    const portfolio = config.links.find((l) => l.id === "portfolio")?.url || window.location.href;
+    const linkedin = config.links.find((l) => l.id === "linkedin")?.url || "";
+    const github = config.links.find((l) => l.id === "github")?.url || "";
+    const parts = (config.name || "Anmol Gola").trim().split(/\s+/);
+    const firstName = parts[0] || "";
+    const lastName = parts.slice(1).join(" ");
+
+    const lines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `N:${lastName};${firstName};;;`,
+      `FN:${config.name}`,
+      `TITLE:${(config.roles && config.roles[0]) || "Developer"}`,
+      phone ? `TEL;TYPE=CELL,VOICE:${phone}` : "",
+      c.email ? `EMAIL;TYPE=PREF,INTERNET:${c.email}` : "",
+      portfolio ? `URL:${portfolio}` : "",
+      linkedin ? `X-SOCIALPROFILE;TYPE=linkedin:${linkedin}` : "",
+      github ? `X-SOCIALPROFILE;TYPE=github:${github}` : "",
+      config.location ? `ADR;TYPE=HOME:;;;;;;${config.location}` : "",
+      c.whatsappCommunityUrl
+        ? `NOTE:Social Hub: ${window.location.href} | WhatsApp Community: ${c.whatsappCommunityUrl}`
+        : `NOTE:Social Hub: ${window.location.href}`,
+      "END:VCARD",
+    ].filter(Boolean);
+
+    const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${config.name.replace(/\s+/g, "_")}.vcf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Contact card (.vcf) saved!");
+  }
+
+  // ============================================================
+  // LIVE GITHUB STATS FETCHER (CACHED 10 MIN IN SESSIONSTORAGE)
+  // ============================================================
+  async function loadGitHubStats() {
+    const user = config.contact?.githubUsername;
+    if (!user) return;
+    const cacheKey = `gh_stats_${user}`;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+      if (cached && Date.now() - cached.ts < 10 * 60 * 1000) {
+        githubStats = cached.data;
+        injectGitHubStatsBadge();
+        return;
+      }
+      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}`);
+      if (!res.ok) return;
+      const json = await res.json();
+      githubStats = {
+        repos: json.public_repos ?? 0,
+        followers: json.followers ?? 0,
+      };
+      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: githubStats }));
+      injectGitHubStatsBadge();
+    } catch {
+      // Silent fail offline
+    }
+  }
+
+  function injectGitHubStatsBadge() {
+    if (!githubStats) return;
+    const slot = $("#ghStatsSlot");
+    if (!slot) return;
+    slot.innerHTML = `<span class="gh-live-stats"><span class="gh-dot"></span>${githubStats.repos} repos • ${githubStats.followers} followers</span>`;
+  }
+
+  // ============================================================
+  // BRANDED QR CODE GENERATOR (HIGH-EC + CENTER AVATAR / LOGO)
+  // ============================================================
+  function renderQRCode(container, text, size = 190, brand = {}) {
     container.innerHTML = "";
+    const wrap = document.createElement("div");
+    wrap.className = "qr-branded-wrap";
+
     if (typeof window.QRCode === "function") {
-      new window.QRCode(container, {
+      new window.QRCode(wrap, {
         text,
         width: size,
         height: size,
         colorDark: "#0f1021",
         colorLight: "#ffffff",
-        correctLevel: window.QRCode.CorrectLevel.M,
+        correctLevel: window.QRCode.CorrectLevel.H, // 30% error recovery for center badge
       });
     } else {
       const img = document.createElement("img");
       img.width = size;
       img.height = size;
       img.alt = "QR Code";
-      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}`;
-      container.appendChild(img);
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?ecc=H&size=${size}x${size}&data=${encodeURIComponent(text)}`;
+      wrap.appendChild(img);
     }
+
+    // Overlay circular avatar or official platform brand logo in center
+    if (brand.useAvatar && config.avatarUrl) {
+      const badge = document.createElement("div");
+      badge.className = "qr-center-badge";
+      badge.innerHTML = `<img src="${config.avatarUrl}" alt="" />`;
+      wrap.appendChild(badge);
+    } else if (brand.icon && ICONS[brand.icon] && brand.icon !== "qr") {
+      const badge = document.createElement("div");
+      badge.className = "qr-center-badge is-logo";
+      badge.innerHTML = ICONS[brand.icon];
+      wrap.appendChild(badge);
+    }
+
+    container.appendChild(wrap);
   }
 
   // ============================================================
-  // 3D MOUSE TILT + SPOTLIGHT ENGINE FOR CARDS
+  // 3D MOUSE TILT + SPOTLIGHT ENGINE FOR BENTO & QR CARDS
   // ============================================================
   function attach3DTilt(el, maxTilt = 12) {
     if (window.matchMedia("(pointer: coarse)").matches) return;
@@ -298,7 +427,7 @@
   // PROFILE & LINKS RENDERING
   // ============================================================
   function renderProfile() {
-    document.title = `${config.name} • 3D Social Hub & QR Codes`;
+    document.title = `${config.name} • Social Hub & QR Codes`;
     $("#profileName").textContent = config.name;
     $("#profileHandle").textContent = config.handle;
     $("#profileBio").textContent = config.bio;
@@ -313,7 +442,7 @@
       avatarEl.textContent = config.initials || config.name.slice(0, 2).toUpperCase();
     }
 
-    renderQRCode($("#heroBackQr"), window.location.href, 164);
+    renderQRCode($("#heroBackQr"), window.location.href, 164, { useAvatar: true });
 
     $("#quickDock").innerHTML = config.links
       .slice(0, 7)
@@ -359,6 +488,7 @@
             </div>
             <p class="link-subtitle">${item.subtitle}</p>
             <p class="link-handle-tag">${item.handle}</p>
+            ${item.id === "github" ? `<div id="ghStatsSlot"></div>` : ""}
           </div>
         </a>
         <div class="link-footer-bar">
@@ -379,6 +509,7 @@
       .join("");
 
     linksView.querySelectorAll(".tilt-3d").forEach((card) => attach3DTilt(card, 10));
+    injectGitHubStatsBadge();
   }
 
   function renderQrGrid() {
@@ -398,7 +529,7 @@
         <div class="qr-mini-box"></div>
         <div class="qr-card-handle">${item.handle}</div>
       `;
-      renderQRCode(card.querySelector(".qr-mini-box"), item.url, 132);
+      renderQRCode(card.querySelector(".qr-mini-box"), item.url, 132, { icon: item.icon });
       card.addEventListener("click", () => openQrModal(item));
       attach3DTilt(card, 12);
       qrGridView.appendChild(card);
@@ -418,18 +549,23 @@
   }
 
   // ============================================================
-  // QR MODAL & PNG DOWNLOAD
+  // QR MODAL & BRANDED PNG DOWNLOAD
   // ============================================================
   function openQrModal(item) {
     currentModalItem = item;
     const iconBox = $("#modalIcon");
     iconBox.style.setProperty("--brand-color", item.color || "#8b5cf6");
-    iconBox.innerHTML = ICONS[item.icon] || ICONS.qr;
+    iconBox.innerHTML = item.useAvatar && config.avatarUrl
+      ? `<img src="${config.avatarUrl}" alt="" style="width:100%;height:100%;border-radius:12px;object-fit:cover;object-position:center 18%" />`
+      : (ICONS[item.icon] || ICONS.qr);
     $("#modalTitle").textContent = item.title;
     $("#modalSubtitle").textContent = item.subtitle || "Scan with your phone camera";
     $("#modalUrl").textContent = item.url;
 
-    renderQRCode(modalQrCanvas, item.url, 204);
+    renderQRCode(modalQrCanvas, item.url, 204, {
+      useAvatar: Boolean(item.useAvatar),
+      icon: item.icon,
+    });
     qrModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
@@ -437,6 +573,95 @@
   function closeQrModal() {
     qrModal.classList.add("hidden");
     document.body.style.overflow = "";
+  }
+
+  function openPageQrModal() {
+    openQrModal({
+      title: `${config.name}'s Profile`,
+      subtitle: "Scan to open all links & QR codes",
+      handle: config.handle,
+      url: window.location.href,
+      color: "#8B5CF6",
+      icon: "qr",
+      useAvatar: true,
+    });
+  }
+
+  function loadImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  async function downloadCurrentQr() {
+    if (!currentModalItem) return;
+    const canvas = modalQrCanvas.querySelector("canvas");
+    const img = modalQrCanvas.querySelector(".qr-branded-wrap > img");
+    const filename = `${currentModalItem.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`;
+
+    const exportCanvas = document.createElement("canvas");
+    const pad = 44;
+    const qrSize = 280;
+    exportCanvas.width = qrSize + pad * 2;
+    exportCanvas.height = qrSize + pad * 2 + 58;
+    const ctx = exportCanvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+    const source = canvas || img;
+    if (source) ctx.drawImage(source, pad, pad, qrSize, qrSize);
+
+    // Draw centered avatar or official SVG logo onto exported PNG
+    const badgeSize = Math.round(qrSize * 0.24);
+    const cx = exportCanvas.width / 2;
+    const cy = pad + qrSize / 2;
+
+    if (currentModalItem.useAvatar && config.avatarUrl) {
+      const avatarImg = await loadImage(config.avatarUrl);
+      if (avatarImg) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, badgeSize / 2 + 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, badgeSize / 2, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(avatarImg, cx - badgeSize / 2, cy - badgeSize / 2, badgeSize, badgeSize);
+        ctx.restore();
+      }
+    } else if (currentModalItem.icon && ICONS[currentModalItem.icon] && currentModalItem.icon !== "qr") {
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(getExportableSvg(currentModalItem.icon))}`;
+      const logoImg = await loadImage(svgUrl);
+      if (logoImg) {
+        const box = badgeSize + 8;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(cx - box / 2, cy - box / 2, box, box, 12);
+        ctx.fill();
+        ctx.drawImage(logoImg, cx - badgeSize / 2, cy - badgeSize / 2, badgeSize, badgeSize);
+      }
+    }
+
+    ctx.fillStyle = "#11162b";
+    ctx.font = "700 19px 'Space Grotesk', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(currentModalItem.title, cx, qrSize + pad + 30);
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(currentModalItem.handle || config.handle, cx, qrSize + pad + 51);
+
+    const a = document.createElement("a");
+    a.download = filename;
+    a.href = exportCanvas.toDataURL("image/png");
+    a.click();
+    showToast("Branded QR PNG downloaded!");
   }
 
   // ============================================================
@@ -482,7 +707,6 @@
     if (!data) return;
     const web3Key = (config.contact?.web3formsKey || "").trim();
 
-    // If user configured a free Web3Forms key, send silently in-page
     if (web3Key) {
       const btn = $("#sendViaEmailBtn");
       btn.disabled = true;
@@ -508,7 +732,6 @@
       }
     }
 
-    // Default zero-backend mailto launch
     const email = (config.contact?.email || "").trim();
     if (!email) {
       showToast("Add your email in config.js first");
@@ -519,52 +742,6 @@
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     showToast("Opening your email app...");
     closeMsgModal();
-  }
-
-  function openPageQrModal() {
-    openQrModal({
-      title: `${config.name}'s Profile`,
-      subtitle: "Scan to open all links & QR codes",
-      handle: config.handle,
-      url: window.location.href,
-      color: "#8B5CF6",
-      icon: "qr",
-    });
-  }
-
-  function downloadCurrentQr() {
-    if (!currentModalItem) return;
-    const canvas = modalQrCanvas.querySelector("canvas");
-    const img = modalQrCanvas.querySelector("img");
-    const filename = `${currentModalItem.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`;
-
-    const exportCanvas = document.createElement("canvas");
-    const pad = 44;
-    const qrSize = 260;
-    exportCanvas.width = qrSize + pad * 2;
-    exportCanvas.height = qrSize + pad * 2 + 52;
-    const ctx = exportCanvas.getContext("2d");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-
-    const source = canvas || img;
-    if (source) ctx.drawImage(source, pad, pad, qrSize, qrSize);
-
-    ctx.fillStyle = "#11162b";
-    ctx.font = "700 18px 'Space Grotesk', sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(currentModalItem.title, exportCanvas.width / 2, qrSize + pad + 28);
-
-    ctx.fillStyle = "#64748b";
-    ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(currentModalItem.handle || config.handle, exportCanvas.width / 2, qrSize + pad + 48);
-
-    const a = document.createElement("a");
-    a.download = filename;
-    a.href = exportCanvas.toDataURL("image/png");
-    a.click();
-    showToast("QR PNG downloaded!");
   }
 
   // ============================================================
@@ -584,14 +761,12 @@
   }
 
   function bindEvents() {
-    // Dark / Light Switch
     $("#modeToggleBtn").addEventListener("click", () => {
       activeMode = activeMode === "dark" ? "light" : "dark";
       applyAppearance();
       showToast(`Switched to ${activeMode === "dark" ? "Dark" : "Light"} Mode`);
     });
 
-    // Accent Mood Switcher
     document.querySelectorAll("[data-accent-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeAccent = btn.dataset.accentBtn;
@@ -599,7 +774,7 @@
       });
     });
 
-    // Corner Scene Switcher (Prev / Next / Dots)
+    // Corner Scene Switcher
     $("#prevSceneBtn").addEventListener("click", () => switchScene(currentSceneIndex - 1, true));
     $("#nextSceneBtn").addEventListener("click", () => switchScene(currentSceneIndex + 1, true));
     $("#sceneDots").addEventListener("click", (e) => {
@@ -609,8 +784,10 @@
       if (idx !== currentSceneIndex) switchScene(idx, true);
     });
 
-    // Hero 3D Flip Card
+    // Hero Save Contact + Flip Card
     const flipper = $("#heroFlipper");
+    $("#saveContactBtn").addEventListener("click", downloadVCard);
+    $("#heroSaveContactBtn").addEventListener("click", downloadVCard);
     $("#flipToBackBtn").addEventListener("click", () => flipper.classList.add("is-flipped"));
     $("#flipToFrontBtn").addEventListener("click", () => flipper.classList.remove("is-flipped"));
     $("#heroCopyBtn").addEventListener("click", () => copyText(window.location.href, "Profile URL copied!"));
@@ -668,10 +845,14 @@
       copyText(window.location.href, "Profile link copied!");
     });
 
-    // Modal
+    // QR Modal
     $("#closeModalBtn").addEventListener("click", closeQrModal);
     qrModal.addEventListener("click", (e) => {
       if (e.target === qrModal) closeQrModal();
+    });
+    $("#downloadQrBtn").addEventListener("click", downloadCurrentQr);
+    $("#copyModalUrlBtn").addEventListener("click", () => {
+      if (currentModalItem) copyText(currentModalItem.url, "Link copied!");
     });
 
     // Quick Message Modal
@@ -695,10 +876,13 @@
         if (!msgModal.classList.contains("hidden")) closeMsgModal();
       }
     });
-    $("#downloadQrBtn").addEventListener("click", downloadCurrentQr);
-    $("#copyModalUrlBtn").addEventListener("click", () => {
-      if (currentModalItem) copyText(currentModalItem.url, "Link copied!");
-    });
+  }
+
+  // Register PWA Service Worker
+  function registerPWA() {
+    if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   }
 
   // ============================================================
@@ -713,4 +897,6 @@
   initCursorAura();
   startRoleTypewriter();
   startLiveClock();
+  loadGitHubStats();
+  registerPWA();
 })();

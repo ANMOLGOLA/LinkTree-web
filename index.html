@@ -16,6 +16,11 @@
   <meta name="twitter:description" content="All social links, live wallpapers & scannable QR codes in one hub." />
   <meta name="twitter:image" content="/avatar.jpg" />
   <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
+  <link rel="apple-touch-icon" href="./avatar.jpg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Anmol Links" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -42,7 +47,7 @@
   <!-- Dual-Layer Live MP4 Video Wallpaper (Seamless 6s Crossfade) + Readability Tint -->
   <div class="video-bg-wrap" id="videoBgWrap" aria-hidden="true">
     <video id="bg-video-a" class="bg-video is-active" autoplay loop muted playsinline preload="auto"></video>
-    <video id="bg-video-b" class="bg-video" autoplay loop muted playsinline preload="auto"></video>
+    <video id="bg-video-b" class="bg-video" autoplay loop muted playsinline preload="metadata"></video>
     <div class="video-overlay"></div>
   </div>
   <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
@@ -114,15 +119,26 @@
                 <span class="status-pulse"></span>
                 <span id="profileStatus">Open to collaborations</span>
               </span>
-              <button class="flip-btn" id="flipToBackBtn" type="button" title="Flip card for instant Profile QR">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17 1l4 4-4 4"/>
-                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                  <path d="M7 23l-4-4 4-4"/>
-                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-                </svg>
-                <span>Flip for QR</span>
-              </button>
+              <div class="hero-top-actions">
+                <button class="flip-btn save-contact-btn" id="saveContactBtn" type="button" title="Save Anmol's contact card (.vcf)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="8.5" cy="7" r="4"/>
+                    <line x1="20" y1="8" x2="20" y2="14"/>
+                    <line x1="23" y1="11" x2="17" y2="11"/>
+                  </svg>
+                  <span>Save Contact</span>
+                </button>
+                <button class="flip-btn" id="flipToBackBtn" type="button" title="Flip card for instant Profile QR">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 1l4 4-4 4"/>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                    <path d="M7 23l-4-4 4-4"/>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                  </svg>
+                  <span>Flip for QR</span>
+                </button>
+              </div>
             </div>
 
             <div class="hero-body">
@@ -206,7 +222,8 @@
                 <h2 class="back-title">Scan to Connect</h2>
                 <p class="back-sub">Instant access to all of Anmol's links, portfolio & social profiles.</p>
                 <div class="back-actions">
-                  <button class="action-btn primary" id="heroCopyBtn" type="button">Copy Profile URL</button>
+                  <button class="action-btn primary" id="heroSaveContactBtn" type="button">Save Contact</button>
+                  <button class="action-btn secondary" id="heroCopyBtn" type="button">Copy URL</button>
                   <button class="action-btn secondary" id="heroQrModalBtn" type="button">Download PNG</button>
                 </div>
               </div>

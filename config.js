@@ -4,10 +4,14 @@
 const CONTACT = {
   // Country code + number with NO '+' or spaces (India +91)
   whatsappNumber: "917302266571",
+  // Formatted display number for vCard & labels
+  displayPhone: "+91 73022 66571",
   // Your WhatsApp Community invite URL
   whatsappCommunityUrl: "https://chat.whatsapp.com/BOHJHD5dYpd43VzcNBgLpw",
-  // Your email address for direct "Send via Email"
-  email: "anmolgola@example.com",
+  // Your email address for direct "Send via Email" & vCard
+  email: "anmolgola1318@gmail.com",
+  // GitHub username for live stats badge
+  githubUsername: "ANMOLGOLA",
   // Optional: paste a free Web3Forms access key (https://web3forms.com)
   // to send emails silently without opening the mail app
   web3formsKey: "",
@@ -23,7 +27,7 @@ window.PROFILE_CONFIG = {
     "Open-Source Creator",
     "Tech Explorer",
   ],
-  bio: "Building modern web & AI experiences, earning cloud badges, and connecting with creators & engineers everywhere. Tap any link or flip this card for my instant QR!",
+  bio: "Building modern web & AI experiences, shipping projects, and connecting with creators & engineers everywhere. Tap any link, save my contact, or flip this card for my instant QR!",
   location: "India",
   status: "Open to collaborations",
   avatarUrl: "./avatar.jpg",
@@ -37,10 +41,11 @@ window.PROFILE_CONFIG = {
   defaultAccent: "violet",
 
   // Uploaded Live Video Wallpapers
+  // heavy: true is automatically skipped on mobile/slow connections for instant load
   wallpapers: [
-    { id: "wp1", label: "Scene 1", src: "./22070-325253460_medium.mp4" },
-    { id: "wp2", label: "Scene 2", src: "./26097-357512275_medium.mp4" },
-    { id: "wp3", label: "Scene 3", src: "./51587-465226632_medium.mp4" },
+    { id: "wp1", label: "Scene 1", src: "./22070-325253460_medium.mp4", heavy: false },
+    { id: "wp2", label: "Scene 2", src: "./26097-357512275_medium.mp4", heavy: true },
+    { id: "wp3", label: "Scene 3", src: "./51587-465226632_medium.mp4", heavy: false },
   ],
 
   links: [
@@ -91,7 +96,7 @@ window.PROFILE_CONFIG = {
       id: "whatsapp",
       title: "WhatsApp",
       subtitle: "Chat with me directly on WhatsApp",
-      handle: "+91 73022 66571",
+      handle: CONTACT.displayPhone,
       url: `https://wa.me/${CONTACT.whatsappNumber}`,
       category: "connect",
       color: "#25D366",
@@ -138,6 +143,16 @@ window.PROFILE_CONFIG = {
       category: "social",
       color: "#38BDF8",
       icon: "x",
+    },
+    {
+      id: "email",
+      title: "Email",
+      subtitle: "Direct inbox for work & collabs",
+      handle: CONTACT.email,
+      url: `mailto:${CONTACT.email}`,
+      category: "connect",
+      color: "#EA4335",
+      icon: "mail",
     },
   ],
 };
