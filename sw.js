@@ -1,4 +1,4 @@
-const CACHE_NAME = "anmol-hub-v1";
+const CACHE_NAME = "anmol-hub-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const CORE_ASSETS = [
   "./config.js",
   "./app.js",
   "./avatar.jpg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./manifest.json",
 ];
 

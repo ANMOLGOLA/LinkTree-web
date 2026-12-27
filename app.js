@@ -878,11 +878,36 @@
     });
   }
 
-  // Register PWA Service Worker
+  // Register PWA Service Worker + Native 1-Tap Install Button
   function registerPWA() {
     if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+
+    let deferredPrompt = null;
+    const installBtn = $("#installAppBtn");
+    if (!installBtn) return;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove("hidden");
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.add("hidden");
+      if (outcome === "accepted") showToast("Installing Anmol Links app...");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installBtn.classList.add("hidden");
+      showToast("App installed to your home screen!");
+    });
   }
 
   // ============================================================

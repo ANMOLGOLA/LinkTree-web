@@ -8,15 +8,16 @@
   <meta name="theme-color" content="#070711" />
   <!-- OpenGraph / Rich Link Previews (WhatsApp, LinkedIn, X, Discord) -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://linktree-web-one.vercel.app/" />
   <meta property="og:title" content="Anmol Gola • Social Hub & QR Codes" />
-  <meta property="og:description" content="Connect with Anmol Gola across Portfolio, GitHub, LinkedIn, Instagram, X, Google Developers & WhatsApp Community." />
-  <meta property="og:image" content="/avatar.jpg" />
+  <meta property="og:description" content="Connect with Anmol Gola across LinkedIn, GitHub, Portfolio, Instagram, X, Google Developers & WhatsApp Community." />
+  <meta property="og:image" content="https://linktree-web-one.vercel.app/avatar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Anmol Gola • Social Hub & QR Codes" />
   <meta name="twitter:description" content="All social links, live wallpapers & scannable QR codes in one hub." />
-  <meta name="twitter:image" content="/avatar.jpg" />
-  <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
-  <link rel="apple-touch-icon" href="./avatar.jpg" />
+  <meta name="twitter:image" content="https://linktree-web-one.vercel.app/avatar.jpg" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -77,6 +78,14 @@
     </div>
 
     <div class="topbar-actions">
+      <button class="pill-btn hidden" id="installAppBtn" type="button" title="Install as an App">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Install</span>
+      </button>
       <button class="pill-btn accent-pill" id="openMsgBtn" type="button" title="Drop a quick message">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
