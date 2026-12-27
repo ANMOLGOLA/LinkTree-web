@@ -88,16 +88,6 @@ window.PROFILE_CONFIG = {
       icon: "googleDev",
     },
     {
-      id: "google-skills",
-      title: "Google Cloud Skills",
-      subtitle: "Cloud skill badges & labs",
-      handle: "skills.google",
-      url: "https://www.skills.google/public_profiles/c171bfca-72ec-4db2-8906-9edf57ca9c51",
-      category: "work",
-      color: "#34A853",
-      icon: "googleSkills",
-    },
-    {
       id: "whatsapp",
       title: "WhatsApp",
       subtitle: "Chat with me directly on WhatsApp",
