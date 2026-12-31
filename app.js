@@ -67,6 +67,7 @@
   let toastTimer = null;
 
   const $ = (sel) => document.querySelector(sel);
+  const getPublicUrl = () => config.siteUrl || window.location.href;
   const videoLayers = [$("#bg-video-a"), $("#bg-video-b")];
   const linksView = $("#linksView");
   const qrGridView = $("#qrGridView");
@@ -223,8 +224,8 @@
       github ? `X-SOCIALPROFILE;TYPE=github:${github}` : "",
       config.location ? `ADR;TYPE=HOME:;;;;;;${config.location}` : "",
       c.whatsappCommunityUrl
-        ? `NOTE:Social Hub: ${window.location.href} | WhatsApp Community: ${c.whatsappCommunityUrl}`
-        : `NOTE:Social Hub: ${window.location.href}`,
+        ? `NOTE:Social Hub: ${getPublicUrl()} | WhatsApp Community: ${c.whatsappCommunityUrl}`
+        : `NOTE:Social Hub: ${getPublicUrl()}`,
       "END:VCARD",
     ].filter(Boolean);
 
@@ -442,7 +443,7 @@
       avatarEl.textContent = config.initials || config.name.slice(0, 2).toUpperCase();
     }
 
-    renderQRCode($("#heroBackQr"), window.location.href, 164, { useAvatar: true });
+    renderQRCode($("#heroBackQr"), getPublicUrl(), 164, { useAvatar: true });
 
     $("#quickDock").innerHTML = config.links
       .slice(0, 7)
@@ -580,7 +581,7 @@
       title: `${config.name}'s Profile`,
       subtitle: "Scan to open all links & QR codes",
       handle: config.handle,
-      url: window.location.href,
+      url: getPublicUrl(),
       color: "#8B5CF6",
       icon: "qr",
       useAvatar: true,
@@ -790,7 +791,7 @@
     $("#heroSaveContactBtn").addEventListener("click", downloadVCard);
     $("#flipToBackBtn").addEventListener("click", () => flipper.classList.add("is-flipped"));
     $("#flipToFrontBtn").addEventListener("click", () => flipper.classList.remove("is-flipped"));
-    $("#heroCopyBtn").addEventListener("click", () => copyText(window.location.href, "Profile URL copied!"));
+    $("#heroCopyBtn").addEventListener("click", () => copyText(getPublicUrl(), "Profile URL copied!"));
     $("#heroQrModalBtn").addEventListener("click", openPageQrModal);
 
     // View Tabs
@@ -835,14 +836,15 @@
     // Topbar Page QR & Share
     $("#profileQrBtn").addEventListener("click", openPageQrModal);
     $("#sharePageBtn").addEventListener("click", async () => {
-      const data = { title: `${config.name} • Links`, url: window.location.href };
+      const publicUrl = getPublicUrl();
+      const data = { title: `${config.name} • Links`, url: publicUrl };
       if (navigator.share) {
         try {
           await navigator.share(data);
           return;
         } catch {}
       }
-      copyText(window.location.href, "Profile link copied!");
+      copyText(publicUrl, "Profile link copied!");
     });
 
     // QR Modal

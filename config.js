@@ -18,6 +18,8 @@ const CONTACT = {
 };
 
 window.PROFILE_CONFIG = {
+  // Canonical public URL of this LinkTree hub
+  siteUrl: "https://links.anmolgola.me",
   // Basic Info
   name: "Anmol Gola",
   handle: "@anmolgola",
